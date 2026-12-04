@@ -2,10 +2,13 @@
   "manifest_version": 3,
   "name": "Copialo X Link",
   "short_name": "Copialo X Link",
-  "version": "1.0.0",
-  "description": "Guardá los textos que usás seguido y copialos con un clic para pegarlos en WhatsApp Web, Instagram o Gmail. By Pedilo X Link.",
+  "version": "1.1.0",
+  "description": "Guardá los textos que usás seguido: copialos con un clic o escribí /atajo en cualquier campo para insertarlos. By Pedilo X Link.",
   "homepage_url": "https://pediporlink.vercel.app/",
-  "permissions": ["storage", "clipboardWrite"],
+  "permissions": [
+    "storage",
+    "clipboardWrite"
+  ],
   "action": {
     "default_popup": "popup.html",
     "default_title": "Copialo X Link",
@@ -15,6 +18,19 @@
       "128": "icons/icon-128.png"
     }
   },
+  "content_scripts": [
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "js": [
+        "atajos.js"
+      ],
+      "all_frames": true,
+      "match_about_blank": true,
+      "run_at": "document_idle"
+    }
+  ],
   "commands": {
     "_execute_action": {
       "suggested_key": {

@@ -2,7 +2,10 @@
 
 **by Pedilo X Link**
 
-Extensión para Chrome (y Edge, Brave, Dia y otros navegadores basados en Chromium) que guarda los textos que usás seguido y los copia con un clic. Después los pegás con **Cmd+V** (Mac) o **Ctrl+V** (Windows) en WhatsApp Web, Instagram, Gmail o donde quieras.
+Extensión para Chrome (y Edge, Brave, Dia y otros navegadores basados en Chromium) que guarda los textos que usás seguido. Se usan de dos formas:
+
+- **Con un clic:** se copian y los pegás con **Cmd+V** (Mac) o **Ctrl+V** (Windows).
+- **Con un atajo:** escribís `/link` en cualquier campo de texto (WhatsApp Web, Instagram, Gmail…) y al apretar Espacio, Tab o Enter se reemplaza por el texto completo.
 
 Los textos quedan guardados **solo en tu computadora**. No hay cuentas, servidores ni conexión a internet.
 
@@ -18,6 +21,7 @@ copialo-x-link/
 ├── estilos.css            ← colores y diseño (acá se cambian los colores)
 ├── datos-iniciales.js     ← los 5 textos de ejemplo (acá se cambian)
 ├── comun.js               ← funciones compartidas
+├── atajos.js              ← hace funcionar los /atajos en cualquier página
 ├── respaldo.html          ← página para exportar e importar copias
 ├── respaldo.js            ← lo que hace esa página
 ├── icons/
@@ -39,7 +43,8 @@ copialo-x-link/
 4. Aparecen botones nuevos arriba. Hacé clic en **Cargar descomprimida**.
 5. Elegí la carpeta `copialo-x-link` (la carpeta, no un archivo de adentro) y tocá **Seleccionar**.
 6. Listo: aparece la tarjeta de “Copialo X Link”.
-7. Para tenerla siempre a mano: hacé clic en el ícono de pieza de rompecabezas 🧩 (arriba a la derecha de Chrome) y tocá el pin 📌 al lado de “Copialo X Link”. Ahora el ícono naranja “CX” queda fijo en la barra.
+7. **Recargá las pestañas que ya tenías abiertas** (WhatsApp Web, Gmail…) para que los atajos empiecen a funcionar ahí.
+8. Para tenerla siempre a mano: hacé clic en el ícono de pieza de rompecabezas 🧩 (arriba a la derecha de Chrome) y tocá el pin 📌 al lado de “Copialo X Link”. Ahora el ícono naranja “CX” queda fijo en la barra.
 
 **Si Chrome muestra un aviso** sobre extensiones en modo desarrollador al abrirse, es normal: tocá “Mantener” o cerrá el aviso.
 
@@ -47,7 +52,7 @@ copialo-x-link/
 
 - **Copiar:** tocá el ícono CX y hacé clic en cualquier texto. Aparece “¡Copiado!”. Después pegalo con Cmd+V o Ctrl+V.
 - **Buscar:** escribí en la barra de arriba. Si apretás **Enter**, se copia el primer resultado.
-- **Atajos:** cada texto puede tener un atajo, por ejemplo `/link`. En el buscador escribí `/link` y apretá **Enter**: se copia directo. Se asigna desde **⋯ → Editar** (campo “Atajo”). Los textos de ejemplo vienen con `/hola`, `/alias`, `/horarios`, `/link` y `/listo`.
+- **Atajos en cualquier página:** cada texto puede tener un atajo, por ejemplo `/link`. En cualquier campo de texto (un chat de WhatsApp Web, un mail en Gmail, un DM de Instagram) escribí `/link` y apretá **Espacio, Tab o Enter**: el atajo se reemplaza por el texto completo, con sus saltos de línea y emojis. El Enter que activa el atajo no envía el mensaje: lo revisás y lo mandás con otro Enter. También funciona en el buscador del popup (`/link` + Enter lo copia). Se asigna desde **⋯ → Editar** (campo “Atajo”). Los textos de ejemplo vienen con `/hola`, `/alias`, `/horarios`, `/link` y `/listo`.
 - **Abrir con el teclado:** **Cmd+Shift+Y** (Mac) o **Ctrl+Shift+Y** (Windows). Así el flujo completo es: Cmd+Shift+Y → `/link` → Enter → Cmd+V, sin tocar el mouse. Si esa combinación no funciona (otra extensión ya la usa), se cambia en `chrome://extensions/shortcuts`.
 - **Filtrar:** tocá una categoría (“Pedidos”, “Pagos”…) o “★ Favoritos”.
 - **Favorito:** tocá la estrella ☆ de un texto y pasa arriba de todo.
@@ -57,7 +62,7 @@ copialo-x-link/
 
 ### Cómo actualizarla si te paso una versión nueva
 
-Reemplazá los archivos dentro de la misma carpeta, entrá a `chrome://extensions` y tocá la flechita circular ↻ de la tarjeta de Copialo X Link. **Tus textos no se pierden.**
+Reemplazá los archivos dentro de la misma carpeta, entrá a `chrome://extensions` y tocá la flechita circular ↻ de la tarjeta de Copialo X Link. Después recargá las pestañas abiertas donde uses los atajos. **Tus textos no se pierden.**
 
 > Ojo: si **quitás** la extensión (botón “Quitar”), Chrome borra sus textos. Antes de quitarla, exportá una copia.
 
@@ -130,6 +135,7 @@ Para que tus clientes la instalen con un clic, sin modo desarrollador:
    - Justificación de permisos:
      - `storage`: “Guarda en la computadora del usuario la lista de textos que crea, para que no se pierda al cerrar el navegador”.
      - `clipboardWrite`: “Copia al portapapeles el texto que el usuario elige con un clic, para que lo pegue donde quiera”.
+     - Acceso a todos los sitios (script de contenido `atajos.js`): “Cuando el usuario escribe /atajo en un campo de texto de cualquier sitio y aprieta Espacio, Tab o Enter, reemplaza el atajo por el texto que guardó. Solo lee las letras inmediatamente anteriores al cursor en ese momento; no guarda ni envía nada de lo que se escribe”. Al instalarla, Chrome avisa que puede “leer y cambiar los datos de los sitios web”: es por esta función. Esta justificación tiene que ser clara porque es lo que más revisa Google, y la revisión puede tardar más.
    - Uso de datos: marcar que **no recopila** datos del usuario.
    - **URL de política de privacidad:** es obligatoria. Publicá el texto de `POLITICA-DE-PRIVACIDAD.md` en una página web (por ejemplo, en el sitio de Pedilo X Link) y pegá el link.
 5. **Enviar a revisión.** Suele tardar entre unos días y un par de semanas. Una vez aprobada, te dan un link para compartir con los clientes.
