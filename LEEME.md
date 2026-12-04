@@ -1,0 +1,142 @@
+# Copialo X Link
+
+**by Pedilo X Link**
+
+Extensión para Chrome (y Edge, Brave, Dia y otros navegadores basados en Chromium) que guarda los textos que usás seguido y los copia con un clic. Después los pegás con **Cmd+V** (Mac) o **Ctrl+V** (Windows) en WhatsApp Web, Instagram, Gmail o donde quieras.
+
+Los textos quedan guardados **solo en tu computadora**. No hay cuentas, servidores ni conexión a internet.
+
+---
+
+## Qué hay en la carpeta
+
+```
+copialo-x-link/
+├── manifest.json          ← la "ficha técnica" de la extensión
+├── popup.html             ← la ventanita que se abre al tocar el ícono
+├── popup.js               ← lo que hace la ventanita (copiar, buscar, editar…)
+├── estilos.css            ← colores y diseño (acá se cambian los colores)
+├── datos-iniciales.js     ← los 5 textos de ejemplo (acá se cambian)
+├── comun.js               ← funciones compartidas
+├── respaldo.html          ← página para exportar e importar copias
+├── respaldo.js            ← lo que hace esa página
+├── icons/
+│   ├── icon-16.png
+│   ├── icon-48.png
+│   └── icon-128.png
+├── LEEME.md               ← este archivo
+└── POLITICA-DE-PRIVACIDAD.md
+```
+
+---
+
+## Cómo instalarla (paso a paso)
+
+1. **Descomprimí el archivo** `copialo-x-link.zip`. Te queda una carpeta llamada `copialo-x-link`. Guardala en un lugar donde no la vayas a borrar (por ejemplo, en Documentos). **Si borrás o movés la carpeta, la extensión deja de funcionar.**
+2. Abrí Chrome y escribí en la barra de direcciones: `chrome://extensions` y apretá Enter.
+   - En Edge: `edge://extensions` · En Brave: `brave://extensions` · En Dia: `chrome://extensions`
+3. Arriba a la derecha, activá el interruptor **Modo de desarrollador** (en Edge está abajo a la izquierda).
+4. Aparecen botones nuevos arriba. Hacé clic en **Cargar descomprimida**.
+5. Elegí la carpeta `copialo-x-link` (la carpeta, no un archivo de adentro) y tocá **Seleccionar**.
+6. Listo: aparece la tarjeta de “Copialo X Link”.
+7. Para tenerla siempre a mano: hacé clic en el ícono de pieza de rompecabezas 🧩 (arriba a la derecha de Chrome) y tocá el pin 📌 al lado de “Copialo X Link”. Ahora el ícono naranja “CX” queda fijo en la barra.
+
+**Si Chrome muestra un aviso** sobre extensiones en modo desarrollador al abrirse, es normal: tocá “Mantener” o cerrá el aviso.
+
+### Cómo se usa
+
+- **Copiar:** tocá el ícono CX y hacé clic en cualquier texto. Aparece “¡Copiado!”. Después pegalo con Cmd+V o Ctrl+V.
+- **Buscar:** escribí en la barra de arriba. Si apretás **Enter**, se copia el primer resultado.
+- **Atajos:** cada texto puede tener un atajo, por ejemplo `/link`. En el buscador escribí `/link` y apretá **Enter**: se copia directo. Se asigna desde **⋯ → Editar** (campo “Atajo”). Los textos de ejemplo vienen con `/hola`, `/alias`, `/horarios`, `/link` y `/listo`.
+- **Abrir con el teclado:** **Cmd+Shift+Y** (Mac) o **Ctrl+Shift+Y** (Windows). Así el flujo completo es: Cmd+Shift+Y → `/link` → Enter → Cmd+V, sin tocar el mouse. Si esa combinación no funciona (otra extensión ya la usa), se cambia en `chrome://extensions/shortcuts`.
+- **Filtrar:** tocá una categoría (“Pedidos”, “Pagos”…) o “★ Favoritos”.
+- **Favorito:** tocá la estrella ☆ de un texto y pasa arriba de todo.
+- **Editar, mover o borrar:** tocá los tres puntos **⋯** de cada texto.
+- **Agregar:** botón **+ Nuevo**. Podés escribir una categoría nueva o elegir una que ya exista.
+- **Copia de seguridad:** abajo, **Exportar** descarga un archivo `.json` con todos los textos. **Importar** abre una pestaña donde elegís ese archivo (sirve para pasar los textos a otra computadora).
+
+### Cómo actualizarla si te paso una versión nueva
+
+Reemplazá los archivos dentro de la misma carpeta, entrá a `chrome://extensions` y tocá la flechita circular ↻ de la tarjeta de Copialo X Link. **Tus textos no se pierden.**
+
+> Ojo: si **quitás** la extensión (botón “Quitar”), Chrome borra sus textos. Antes de quitarla, exportá una copia.
+
+---
+
+## Cómo personalizarla para otro cliente
+
+### Cambiar los textos de ejemplo
+
+Abrí `datos-iniciales.js` con cualquier editor de texto (Bloc de notas, TextEdit en modo texto plano, VS Code). Cada texto se ve así:
+
+```js
+{
+  titulo: 'Alias de pago',
+  atajo: 'alias',
+  categoria: 'Pagos',
+  contenido: 'Podés transferir al alias: [ALIAS]. Cuando lo hagas, mandame el comprobante 🙌'
+},
+```
+
+- Cambiá lo que está entre comillas simples `' '`.
+- Para un **salto de línea** dentro del texto escribí `\n`. Ejemplo: `'Hola!\nTe paso el menú'`.
+- Si el texto lleva un apóstrofo (`'`), escribilo como `\'`.
+- `atajo` va sin la barra y solo con letras, números, `-` o `_`. No puede repetirse entre dos textos.
+- Para que un texto arranque como favorito, agregá `favorito: true`.
+- Podés sumar o quitar textos: cada uno va entre `{ }` y separado por una coma.
+
+**Importante:** estos textos solo se cargan **la primera vez** que se instala. Si ya la habías instalado, para ver los nuevos ejemplos tenés que quitar la extensión y volver a cargarla (o importar un archivo con los textos nuevos).
+
+### Cambiar los colores
+
+Abrí `estilos.css`. Al principio están los colores de marca:
+
+```css
+--color-principal: #FF5A1F;          /* botones, logo, detalles */
+--color-principal-hover: #E8490F;    /* el mismo color, un poco más oscuro */
+--texto-sobre-principal: #1A1A1A;    /* texto encima del color principal */
+--color-secundario: #1E2A3A;         /* filtro activo, etiquetas, subtítulo */
+--texto-sobre-secundario: #FFFFFF;
+```
+
+- Reemplazá los códigos hexadecimales (`#…`) por los del cliente.
+- **Texto sobre el color principal:** si el color principal es **claro o vivo** (naranja, amarillo, verde claro), dejá el texto oscuro `#1A1A1A`. Si es **oscuro** (azul marino, bordó, negro), cambialo a `#FFFFFF`. Así el texto de los botones se lee bien (contraste accesible).
+- **Modo oscuro:** un poco más abajo, dentro de `@media (prefers-color-scheme: dark)`, está otra vez `--color-secundario`. Ahí va una **versión clara** del color secundario, porque sobre fondo oscuro un color oscuro no se ve.
+
+### Cambiar el nombre y los íconos
+
+- **Nombre y descripción:** en `manifest.json` (`name`, `short_name`, `description`) y en `popup.html` / `respaldo.html` (el título y el subtítulo “by Pedilo X Link”).
+- **Íconos:** reemplazá los tres PNG de la carpeta `icons/` manteniendo los mismos nombres y tamaños exactos: 16×16, 48×48 y 128×128 píxeles. Si el cliente tiene logo, usá una versión cuadrada y simple; a 16 px se ve muy chico.
+- Las iniciales “CX” del encabezado están en `popup.html` y `respaldo.html` (`<span class="marca-logo">CX</span>`).
+
+Después de cualquier cambio: `chrome://extensions` → flechita ↻ en la tarjeta.
+
+---
+
+## Publicarla en la Chrome Web Store
+
+Para que tus clientes la instalen con un clic, sin modo desarrollador:
+
+1. **Cuenta de desarrollador:** se crea en https://chrome.google.com/webstore/devconsole con una cuenta de Google. Tiene un **pago único de USD 5**. Conviene usar un mail del negocio (por ejemplo, de Pedilo X Link) y verificarlo.
+2. **Archivo ZIP:** comprimí el **contenido** de la carpeta (que `manifest.json` quede en la raíz del zip, no dentro de una subcarpeta). Podés dejar afuera `LEEME.md` y `POLITICA-DE-PRIVACIDAD.md`.
+3. **Ficha de la tienda:**
+   - Nombre y descripción corta (hasta 132 caracteres) + descripción larga. Contá qué hace en concreto: “Guarda textos frecuentes y los copia con un clic para pegarlos en WhatsApp Web, Instagram o Gmail”.
+   - Categoría sugerida: Productividad / Herramientas.
+   - Ícono 128×128 (ya está en `icons/`).
+   - **Al menos 1 captura** de 1280×800 o 640×400 px (hasta 5). Ideal: la lista, el “¡Copiado!” y el formulario.
+   - Opcional: imagen promocional chica de 440×280 px.
+4. **Privacidad (pestaña “Prácticas de privacidad”):**
+   - Propósito único: “Guardar textos frecuentes y copiarlos al portapapeles”.
+   - Justificación de permisos:
+     - `storage`: “Guarda en la computadora del usuario la lista de textos que crea, para que no se pierda al cerrar el navegador”.
+     - `clipboardWrite`: “Copia al portapapeles el texto que el usuario elige con un clic, para que lo pegue donde quiera”.
+   - Uso de datos: marcar que **no recopila** datos del usuario.
+   - **URL de política de privacidad:** es obligatoria. Publicá el texto de `POLITICA-DE-PRIVACIDAD.md` en una página web (por ejemplo, en el sitio de Pedilo X Link) y pegá el link.
+5. **Enviar a revisión.** Suele tardar entre unos días y un par de semanas. Una vez aprobada, te dan un link para compartir con los clientes.
+6. **Actualizaciones:** subí un número de `version` en `manifest.json` (por ejemplo, 1.0.1) y subí el nuevo ZIP. Los usuarios la reciben solos.
+
+Visibilidad: si solo la van a usar tus clientes, podés publicarla como **“No listada”**: no aparece en las búsquedas, pero se instala con el link.
+
+---
+
+Diseñado por Mapa Bianchi

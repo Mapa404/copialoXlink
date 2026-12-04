@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Copialo X Link</title>
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body class="popup">
+  <header class="cabecera">
+    <div class="marca">
+      <span class="marca-logo" aria-hidden="true">CX</span>
+      <div>
+        <h1 class="marca-nombre">Copialo X Link</h1>
+        <p class="marca-sub">by <a class="marca-link" href="https://pediporlink.vercel.app/" target="_blank" rel="noopener">Pedilo X Link</a></p>
+      </div>
+    </div>
+    <button id="btn-nuevo" class="boton boton-principal" type="button">
+      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+      Nuevo
+    </button>
+  </header>
+
+  <!-- VISTA: LISTA DE TEXTOS -->
+  <main id="vista-lista" class="vista">
+    <div class="buscador">
+      <svg class="ico buscador-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <label for="buscador" class="solo-lectores">Buscar textos</label>
+      <input id="buscador" type="search" placeholder="Buscar o escribir /atajo…" aria-describedby="pista" autocomplete="off" autofocus>
+    </div>
+    <p id="pista" class="pista" aria-live="polite"></p>
+    <div id="filtros" class="filtros" role="group" aria-label="Filtrar por categoría"></div>
+    <ul id="lista" class="lista" aria-label="Textos guardados"></ul>
+    <p id="vacio" class="vacio" hidden></p>
+  </main>
+
+  <!-- VISTA: AGREGAR / EDITAR -->
+  <section id="vista-form" class="vista" hidden aria-labelledby="form-titulo">
+    <form id="form-texto" class="formulario" novalidate>
+      <h2 id="form-titulo" class="form-encabezado">Nuevo texto</h2>
+
+      <div class="campo">
+        <label for="campo-titulo">Título</label>
+        <input id="campo-titulo" maxlength="60" placeholder="Ej.: Alias de pago" autocomplete="off">
+      </div>
+
+      <div class="campo">
+        <label for="campo-atajo">Atajo <span class="opcional">(opcional)</span></label>
+        <div class="campo-atajo">
+          <span class="campo-atajo-barra" aria-hidden="true">/</span>
+          <input id="campo-atajo" maxlength="21" placeholder="link" autocomplete="off" spellcheck="false" aria-describedby="ayuda-atajo">
+        </div>
+        <p id="ayuda-atajo" class="ayuda">En el buscador escribís /atajo + Enter y se copia. Solo letras, números, - y _.</p>
+      </div>
+
+      <div class="campo">
+        <label for="campo-categoria">Categoría <span class="opcional">(opcional)</span></label>
+        <input id="campo-categoria" list="lista-categorias" maxlength="40" placeholder="Ej.: Pagos" autocomplete="off">
+        <datalist id="lista-categorias"></datalist>
+      </div>
+
+      <div class="campo campo-crece">
+        <label for="campo-contenido">Texto</label>
+        <textarea id="campo-contenido" placeholder="Escribí o pegá el texto completo. Podés usar saltos de línea y emojis."></textarea>
+      </div>
+
+      <label class="check">
+        <input type="checkbox" id="campo-favorito">
+        <span>Marcar como favorito (queda arriba de todo)</span>
+      </label>
+
+      <p id="form-error" class="form-error" role="alert" hidden></p>
+
+      <div class="botones">
+        <button type="button" id="btn-cancelar" class="boton boton-secundario">Cancelar</button>
+        <button type="submit" class="boton boton-principal">Guardar</button>
+      </div>
+    </form>
+  </section>
+
+  <footer id="pie" class="pie">
+    <div class="pie-botones">
+      <button id="btn-exportar" class="boton-texto" type="button">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"/></svg>
+        Exportar
+      </button>
+      <button id="btn-importar" class="boton-texto" type="button">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4m0 0L8 8m4-4 4 4M5 20h14"/></svg>
+        Importar
+      </button>
+    </div>
+    <p class="pie-firma">Diseñado por Mapa Bianchi</p>
+  </footer>
+
+  <div id="aviso" class="aviso" role="status" aria-live="polite"></div>
+
+  <dialog id="dialogo-borrar" class="dialogo" aria-labelledby="dialogo-titulo" aria-describedby="dialogo-texto">
+    <form method="dialog">
+      <h2 id="dialogo-titulo">¿Borrar este texto?</h2>
+      <p id="dialogo-texto"></p>
+      <div class="botones">
+        <button value="cancelar" class="boton boton-secundario" autofocus>Cancelar</button>
+        <button value="borrar" class="boton boton-peligro">Sí, borrar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="datos-iniciales.js"></script>
+  <script src="comun.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

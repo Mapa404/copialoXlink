@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Copias de seguridad · Copialo X Link</title>
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body class="pagina">
+  <main class="pagina-contenedor">
+    <header class="cabecera">
+      <div class="marca">
+        <span class="marca-logo" aria-hidden="true">CX</span>
+        <div>
+          <h1 class="marca-nombre">Copialo X Link</h1>
+          <p class="marca-sub">by <a class="marca-link" href="https://pediporlink.vercel.app/" target="_blank" rel="noopener">Pedilo X Link</a> · Copias de seguridad</p>
+        </div>
+      </div>
+    </header>
+
+    <section class="panel" aria-labelledby="titulo-exportar">
+      <h2 id="titulo-exportar">Exportar</h2>
+      <p id="resumen">Descargá un archivo con todos tus textos para guardarlo o pasarlo a otra computadora.</p>
+      <button id="btn-exportar" class="boton boton-principal" type="button">Descargar copia</button>
+    </section>
+
+    <section class="panel" aria-labelledby="titulo-importar">
+      <h2 id="titulo-importar">Importar</h2>
+      <p>Elegí un archivo .json que hayas exportado antes con Copialo X Link.</p>
+
+      <label class="archivo">
+        <strong>Archivo</strong>
+        <input id="archivo" type="file" accept=".json,application/json">
+      </label>
+
+      <fieldset class="opciones-import">
+        <legend>¿Qué hacemos con los textos que ya tenés?</legend>
+        <label><input type="radio" name="modo" value="agregar" checked> <span>Mantenerlos y sumar los del archivo (no se repiten los que ya existen)</span></label>
+        <label><input type="radio" name="modo" value="reemplazar"> <span>Borrarlos y dejar solo los del archivo</span></label>
+      </fieldset>
+
+      <button id="btn-importar" class="boton boton-principal" type="button">Importar textos</button>
+      <p id="resultado" class="resultado" role="status" aria-live="polite"></p>
+    </section>
+
+    <p class="pie-firma">Diseñado por Mapa Bianchi</p>
+  </main>
+
+  <dialog id="dialogo-reemplazar" class="dialogo" aria-labelledby="dialogo-titulo" aria-describedby="dialogo-texto">
+    <form method="dialog">
+      <h2 id="dialogo-titulo">¿Reemplazar todos tus textos?</h2>
+      <p id="dialogo-texto"></p>
+      <div class="botones">
+        <button value="cancelar" class="boton boton-secundario" autofocus>Cancelar</button>
+        <button value="reemplazar" class="boton boton-peligro">Sí, reemplazar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="datos-iniciales.js"></script>
+  <script src="comun.js"></script>
+  <script src="respaldo.js"></script>
+</body>
+</html>
