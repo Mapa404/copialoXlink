@@ -33,4 +33,4 @@ Podés borrar cada texto desde la extensión. Si quitás la extensión del naveg
 
 ## Contacto
 
-Por consultas sobre esta política: [MAIL DE CONTACTO DE PEDILO X LINK]
+Por consultas sobre esta política: mapabianchi@gmail.com

@@ -137,7 +137,7 @@ Para que tus clientes la instalen con un clic, sin modo desarrollador:
      - `clipboardWrite`: “Copia al portapapeles el texto que el usuario elige con un clic, para que lo pegue donde quiera”.
      - Acceso a todos los sitios (script de contenido `atajos.js`): “Cuando el usuario escribe /atajo en un campo de texto de cualquier sitio y aprieta Espacio, Tab o Enter, reemplaza el atajo por el texto que guardó. Solo lee las letras inmediatamente anteriores al cursor en ese momento; no guarda ni envía nada de lo que se escribe”. Al instalarla, Chrome avisa que puede “leer y cambiar los datos de los sitios web”: es por esta función. Esta justificación tiene que ser clara porque es lo que más revisa Google, y la revisión puede tardar más.
    - Uso de datos: marcar que **no recopila** datos del usuario.
-   - **URL de política de privacidad:** es obligatoria. Publicá el texto de `POLITICA-DE-PRIVACIDAD.md` en una página web (por ejemplo, en el sitio de Pedilo X Link) y pegá el link.
+   - **URL de política de privacidad:** es obligatoria. Ya está publicada en https://pediporlink.vercel.app/copialo-x-link/privacidad/
 5. **Enviar a revisión.** Suele tardar entre unos días y un par de semanas. Una vez aprobada, te dan un link para compartir con los clientes.
 6. **Actualizaciones:** subí un número de `version` en `manifest.json` (por ejemplo, 1.0.1) y subí el nuevo ZIP. Los usuarios la reciben solos.
 
