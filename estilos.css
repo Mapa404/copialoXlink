@@ -168,6 +168,10 @@ button:disabled { cursor: not-allowed; opacity: .45; }
   background: var(--superficie); color: var(--texto); font-size: 13px; font-weight: 550;
 }
 .chip:hover { background: var(--superficie-2); }
+.chip-agregar {
+  border-style: dashed; background: transparent; color: var(--texto-suave);
+}
+.chip-agregar:hover { color: var(--texto); border-color: var(--texto-suave); }
 .chip[aria-pressed="true"] {
   background: var(--color-secundario); border-color: var(--color-secundario);
   color: var(--texto-sobre-secundario);
@@ -258,13 +262,13 @@ button:disabled { cursor: not-allowed; opacity: .45; }
 .campo { display: flex; flex-direction: column; gap: 5px; }
 .campo label { font-weight: 600; font-size: 13px; }
 .opcional { font-weight: 400; color: var(--texto-suave); }
-.campo input, .campo textarea {
+.campo input, .campo textarea, .campo select {
   width: 100%; padding: 9px 12px;
   border: 1px solid var(--borde); border-radius: var(--radio-chico);
   background: var(--superficie);
 }
 .campo input::placeholder, .campo textarea::placeholder { color: var(--texto-suave); }
-.campo input:focus-visible, .campo textarea:focus-visible { outline-offset: 0; border-color: var(--color-principal); }
+.campo input:focus-visible, .campo textarea:focus-visible, .campo select:focus-visible { outline-offset: 0; border-color: var(--color-principal); }
 .campo [aria-invalid] { border-color: var(--peligro); }
 .campo-atajo { position: relative; }
 .campo-atajo-barra {
@@ -273,6 +277,8 @@ button:disabled { cursor: not-allowed; opacity: .45; }
 }
 .campo-atajo input { padding-left: 24px; font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
 .ayuda { margin: 0; font-size: 12px; color: var(--texto-suave); }
+.campo select { height: 40px; padding-top: 0; padding-bottom: 0; cursor: pointer; }
+.nueva-categoria { margin-top: 6px; }
 .campo-crece { flex: none; }
 .campo-crece textarea { height: 120px; resize: vertical; line-height: 1.5; }
 .check { display: flex; align-items: center; gap: 8px; font-size: 13px; cursor: pointer; }
@@ -283,6 +289,35 @@ button:disabled { cursor: not-allowed; opacity: .45; }
   position: sticky; bottom: 0; margin: auto -16px 0; padding: 10px 16px 14px;
   background: var(--fondo); border-top: 1px solid var(--borde);
 }
+
+/* ===== Vista de categorías ===== */
+.categorias {
+  flex: 1; min-height: 0; overflow-y: auto;
+  display: flex; flex-direction: column; gap: 12px; padding: 4px 16px 12px;
+}
+.categorias-cabecera { display: flex; flex-direction: column; gap: 4px; }
+.categoria-nueva { display: flex; gap: 8px; }
+.categoria-nueva input, .cat-renombrar input {
+  flex: 1; min-width: 0; height: 40px; padding: 0 12px;
+  border: 1px solid var(--borde); border-radius: var(--radio-chico); background: var(--superficie);
+}
+.categoria-nueva input::placeholder { color: var(--texto-suave); }
+.categoria-nueva input:focus-visible, .cat-renombrar input:focus-visible { outline-offset: 0; border-color: var(--color-principal); }
+.categoria-nueva input[aria-invalid], .cat-renombrar input[aria-invalid] { border-color: var(--peligro); }
+.lista-cat { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.cat-fila {
+  display: flex; align-items: center; gap: 8px; min-height: 52px; padding: 6px 6px 6px 14px;
+  background: var(--superficie); border: 1px solid var(--borde); border-radius: var(--radio-chico);
+}
+.cat-info { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.cat-nombre { font-weight: 650; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cat-cuenta { font-size: 12px; color: var(--texto-suave); }
+.cat-acciones { display: flex; gap: 0; flex: none; }
+.cat-acciones .icono-btn { width: 30px; height: 30px; }
+.icono-peligro:hover { color: var(--peligro); }
+.cat-renombrar { flex: 1; display: flex; gap: 6px; align-items: center; padding-right: 2px; }
+.boton-chico { min-height: 34px; padding: 0 12px; font-size: 13px; }
+.botones-pie { flex: none; padding: 10px 16px 14px; border-top: 1px solid var(--borde); }
 
 /* ===== Pie ===== */
 .pie {

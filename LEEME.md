@@ -55,9 +55,10 @@ copialo-x-link/
 - **Atajos en cualquier página:** cada texto puede tener un atajo, por ejemplo `/link`. En cualquier campo de texto (un chat de WhatsApp Web, un mail en Gmail, un DM de Instagram) escribí `/link` y apretá **Espacio, Tab o Enter**: el atajo se reemplaza por el texto completo, con sus saltos de línea y emojis. El Enter que activa el atajo no envía el mensaje: lo revisás y lo mandás con otro Enter. También funciona en el buscador del popup (`/link` + Enter lo copia). Se asigna desde **⋯ → Editar** (campo “Atajo”). Los textos de ejemplo vienen con `/hola`, `/alias`, `/horarios`, `/link` y `/listo`.
 - **Abrir con el teclado:** **Cmd+Shift+Y** (Mac) o **Ctrl+Shift+Y** (Windows). Así el flujo completo es: Cmd+Shift+Y → `/link` → Enter → Cmd+V, sin tocar el mouse. Si esa combinación no funciona (otra extensión ya la usa), se cambia en `chrome://extensions/shortcuts`.
 - **Filtrar:** tocá una categoría (“Pedidos”, “Pagos”…) o “★ Favoritos”.
+- **Categorías:** botón **Categorías** (abajo) o el chip **+ Categoría** al final de los filtros. Ahí podés crear categorías (aunque todavía no tengan textos), renombrarlas ✎, cambiar su orden con las flechas y borrarlas. Si borrás una categoría, sus textos no se borran: quedan sin categoría. Al crear o editar un texto también podés elegir **+ Nueva categoría…** en la lista.
 - **Favorito:** tocá la estrella ☆ de un texto y pasa arriba de todo.
 - **Editar, mover o borrar:** tocá los tres puntos **⋯** de cada texto.
-- **Agregar:** botón **+ Nuevo**. Podés escribir una categoría nueva o elegir una que ya exista.
+- **Agregar:** botón **+ Nuevo**. Elegís una categoría de la lista o creás una nueva desde ahí.
 - **Copia de seguridad:** abajo, **Exportar** descarga un archivo `.json` con todos los textos. **Importar** abre una pestaña donde elegís ese archivo (sirve para pasar los textos a otra computadora).
 
 ### Cómo actualizarla si te paso una versión nueva

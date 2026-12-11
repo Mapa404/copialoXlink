@@ -25,6 +25,10 @@ function extraerLista(json) {
   return null;
 }
 
+function extraerCategorias(json) {
+  return json && Array.isArray(json.categorias) ? json.categorias.filter((c) => typeof c === 'string') : [];
+}
+
 function claveDe(texto) {
   return `${texto.titulo.trim().toLowerCase()}\u0000${texto.contenido.trim()}`;
 }
@@ -45,7 +49,7 @@ document.getElementById('btn-exportar').addEventListener('click', async () => {
     mostrarResultado('No hay textos para exportar.', 'error');
     return;
   }
-  descargarCopia(textos);
+  descargarCopia(textos, await leerCategorias(textos));
 });
 
 document.getElementById('btn-importar').addEventListener('click', async () => {
@@ -80,6 +84,9 @@ document.getElementById('btn-importar').addEventListener('click', async () => {
 
   const modo = document.querySelector('input[name="modo"]:checked').value;
   const actuales = await leerTextos();
+  const categoriasActuales = await leerCategorias(actuales);
+  let categoriasArchivo = [];
+  try { categoriasArchivo = extraerCategorias(JSON.parse(await archivo.text())); } catch (error) { categoriasArchivo = []; }
   let final;
   let sumados;
 
@@ -109,7 +116,16 @@ document.getElementById('btn-importar').addEventListener('click', async () => {
   }
 
   try {
-    await guardarTextos(renumerar(quitarAtajosRepetidos(final)));
+    const textosFinales = renumerar(quitarAtajosRepetidos(final));
+    // Respeta el nombre exacto de las categorías que ya existían
+    const base = modo === 'reemplazar' ? categoriasArchivo : [...categoriasActuales, ...categoriasArchivo];
+    const categoriasFinales = completarCategorias(base, textosFinales);
+    textosFinales.forEach((t) => {
+      const igual = categoriasFinales.find((c) => mismaCategoria(c, t.categoria));
+      if (igual) t.categoria = igual;
+    });
+    await guardarTextos(textosFinales);
+    await guardarCategorias(categoriasFinales);
   } catch (error) {
     console.error(error);
     mostrarResultado('No se pudo guardar. Probá de nuevo.', 'error');

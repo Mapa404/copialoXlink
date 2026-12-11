@@ -55,8 +55,11 @@
 
       <div class="campo">
         <label for="campo-categoria">Categoría <span class="opcional">(opcional)</span></label>
-        <input id="campo-categoria" list="lista-categorias" maxlength="40" placeholder="Ej.: Pagos" autocomplete="off">
-        <datalist id="lista-categorias"></datalist>
+        <select id="campo-categoria"></select>
+        <div id="nueva-categoria-form" class="nueva-categoria" hidden>
+          <label for="campo-categoria-nueva" class="solo-lectores">Nombre de la nueva categoría</label>
+          <input id="campo-categoria-nueva" maxlength="40" placeholder="Nombre de la nueva categoría" autocomplete="off">
+        </div>
       </div>
 
       <div class="campo campo-crece">
@@ -78,8 +81,35 @@
     </form>
   </section>
 
+  <!-- VISTA: CATEGORÍAS -->
+  <section id="vista-categorias" class="vista" hidden aria-labelledby="cat-titulo">
+    <div class="categorias">
+      <div class="categorias-cabecera">
+        <h2 id="cat-titulo" class="form-encabezado">Categorías</h2>
+        <p class="ayuda">Creá categorías para ordenar tus textos. Si borrás una, sus textos quedan sin categoría.</p>
+      </div>
+
+      <form id="form-categoria" class="categoria-nueva" novalidate>
+        <label for="campo-nueva-cat" class="solo-lectores">Nombre de la nueva categoría</label>
+        <input id="campo-nueva-cat" maxlength="40" placeholder="Nueva categoría, ej.: Envíos" autocomplete="off">
+        <button type="submit" class="boton boton-principal">Agregar</button>
+      </form>
+      <p id="cat-error" class="form-error" role="alert" hidden></p>
+
+      <ul id="lista-cat" class="lista-cat" aria-label="Tus categorías"></ul>
+      <p id="cat-vacio" class="vacio" hidden>Todavía no tenés categorías.</p>
+    </div>
+    <div class="botones botones-pie">
+      <button type="button" id="btn-cat-listo" class="boton boton-secundario">Volver a mis textos</button>
+    </div>
+  </section>
+
   <footer id="pie" class="pie">
     <div class="pie-botones">
+      <button id="btn-categorias" class="boton-texto" type="button">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 12.3V5a1.5 1.5 0 0 1 1.5-1.5h7.3a1.5 1.5 0 0 1 1 .44l7.3 7.3a1.5 1.5 0 0 1 0 2.12l-7.3 7.3a1.5 1.5 0 0 1-2.12 0l-7.3-7.3a1.5 1.5 0 0 1-.44-1.06Z"/><circle cx="8.5" cy="8.5" r="1.3"/></svg>
+        Categorías
+      </button>
       <button id="btn-exportar" class="boton-texto" type="button">
         <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"/></svg>
         Exportar
@@ -99,7 +129,7 @@
       <p id="dialogo-texto"></p>
       <div class="botones">
         <button value="cancelar" class="boton boton-secundario" autofocus>Cancelar</button>
-        <button value="borrar" class="boton boton-peligro">Sí, borrar</button>
+        <button value="borrar" id="dialogo-confirmar" class="boton boton-peligro">Sí, borrar</button>
       </div>
     </form>
   </dialog>

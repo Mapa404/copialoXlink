@@ -3,6 +3,7 @@
  * Los datos se guardan solo en esta computadora (chrome.storage.local).
  */
 const CLAVE_TEXTOS = 'textos';
+const CLAVE_CATEGORIAS = 'categorias';
 const LIMITE_TITULO = 60;
 const LIMITE_CATEGORIA = 40;
 const LIMITE_ATAJO = 20;
@@ -75,13 +76,47 @@ async function leerTextos() {
   return iniciales;
 }
 
+/* Compara nombres de categoría sin importar mayúsculas ni tildes. */
+function mismaCategoria(a, b) {
+  const llevar = (t) => (t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim().toLowerCase();
+  return llevar(a) === llevar(b);
+}
+
+/* Devuelve la lista sin repetidos y con todas las categorías que usan los textos. */
+function completarCategorias(categorias, textos) {
+  const resultado = [];
+  const agregar = (nombre) => {
+    const limpio = typeof nombre === 'string' ? nombre.trim().slice(0, LIMITE_CATEGORIA) : '';
+    if (limpio && !resultado.some((c) => mismaCategoria(c, limpio))) resultado.push(limpio);
+  };
+  (Array.isArray(categorias) ? categorias : []).forEach(agregar);
+  // Las que aparecen en textos pero no en la lista se suman en orden alfabético
+  const faltantes = textos.map((t) => t.categoria).filter(Boolean).sort((a, b) => a.localeCompare(b, 'es'));
+  faltantes.forEach(agregar);
+  return resultado;
+}
+
+async function guardarCategorias(lista) {
+  await chrome.storage.local.set({ [CLAVE_CATEGORIAS]: lista });
+}
+
+/* Lee las categorías. La primera vez las arma a partir de los textos guardados. */
+async function leerCategorias(textos) {
+  const datos = await chrome.storage.local.get(CLAVE_CATEGORIAS);
+  const guardadas = datos[CLAVE_CATEGORIAS];
+  const lista = completarCategorias(guardadas, textos);
+  if (!Array.isArray(guardadas) || lista.length !== guardadas.length) await guardarCategorias(lista);
+  return lista;
+}
+
 /* Arma el archivo JSON de copia de seguridad y lo descarga. */
-function descargarCopia(lista) {
+function descargarCopia(lista, categorias = []) {
   const fecha = new Date().toISOString().slice(0, 10);
   const contenido = {
     app: 'copialo-x-link',
-    version: 1,
+    version: 2,
     exportado: new Date().toISOString(),
+    categorias: completarCategorias(categorias, lista),
     textos: ordenarTextos(lista).map(({ titulo, contenido, categoria, atajo = '', favorito }) => ({ titulo, atajo, contenido, categoria, favorito }))
   };
   const blob = new Blob([JSON.stringify(contenido, null, 2)], { type: 'application/json' });

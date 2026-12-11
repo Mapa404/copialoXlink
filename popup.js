@@ -5,6 +5,8 @@ const FAVORITOS = '__favoritos';
 
 const estado = {
   textos: [],
+  categorias: [],
+  renombrando: null,
   busqueda: '',
   categoria: TODAS,
   editandoId: null
@@ -14,6 +16,14 @@ const $ = (selector) => document.querySelector(selector);
 const el = {
   vistaLista: $('#vista-lista'),
   vistaForm: $('#vista-form'),
+  vistaCategorias: $('#vista-categorias'),
+  formCategoria: $('#form-categoria'),
+  campoNuevaCat: $('#campo-nueva-cat'),
+  catError: $('#cat-error'),
+  listaCat: $('#lista-cat'),
+  catVacio: $('#cat-vacio'),
+  nuevaCategoriaForm: $('#nueva-categoria-form'),
+  campoCategoriaNueva: $('#campo-categoria-nueva'),
   pie: $('#pie'),
   btnNuevo: $('#btn-nuevo'),
   buscador: $('#buscador'),
@@ -30,16 +40,21 @@ const el = {
   campoContenido: $('#campo-contenido'),
   campoFavorito: $('#campo-favorito'),
   formError: $('#form-error'),
-  listaCategorias: $('#lista-categorias'),
   dialogo: $('#dialogo-borrar'),
-  dialogoTexto: $('#dialogo-texto')
+  dialogoTitulo: $('#dialogo-titulo'),
+  dialogoTexto: $('#dialogo-texto'),
+  dialogoConfirmar: $('#dialogo-confirmar')
 };
 
 const ICONOS = {
   estrella: '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></svg>',
   mas: '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="19" cy="12" r="1.4"/></svg>',
   copiar: '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6.5A2.5 2.5 0 0 0 13.5 4h-7A2.5 2.5 0 0 0 4 6.5v7A2.5 2.5 0 0 0 6.5 16H8"/></svg>',
-  ok: '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>'
+  ok: '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>',
+  arriba: '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 14 6-6 6 6"/></svg>',
+  abajo: '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 10 6 6 6-6"/></svg>',
+  editar: '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16v4Z"/><path d="m13.5 6.5 4 4"/></svg>',
+  borrar: '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg>'
 };
 
 /* ---------- Utilidades ---------- */
@@ -49,8 +64,11 @@ function normalizar(texto) {
 }
 
 function categoriasExistentes() {
-  const conjunto = new Set(estado.textos.map((t) => t.categoria).filter(Boolean));
-  return [...conjunto].sort((a, b) => a.localeCompare(b, 'es'));
+  return estado.categorias;
+}
+
+function cantidadEnCategoria(nombre) {
+  return estado.textos.filter((t) => t.categoria === nombre).length;
 }
 
 function esBusquedaPorAtajo() {
@@ -81,6 +99,7 @@ function textosVisibles() {
 async function guardar() {
   try {
     await guardarTextos(estado.textos);
+    await guardarCategorias(estado.categorias);
   } catch (error) {
     console.error(error);
     mostrarAviso('No se pudo guardar. Probá de nuevo.', true);
@@ -206,7 +225,13 @@ function renderFiltros() {
     });
     return boton;
   }));
-  el.filtros.hidden = opciones.length <= 1;
+
+  const agregar = document.createElement('button');
+  agregar.type = 'button';
+  agregar.className = 'chip chip-agregar';
+  agregar.textContent = '+ Categoría';
+  agregar.addEventListener('click', () => abrirCategorias());
+  el.filtros.append(agregar);
 }
 
 function crearBotonMenu(etiqueta, accion, { deshabilitado = false, peligro = false } = {}) {
@@ -387,35 +412,60 @@ function enfocar(id, selector) {
   }
 }
 
-function confirmarBorrado(id) {
+/* Muestra el diálogo de confirmación y devuelve true si la persona confirma. */
+function confirmar({ titulo, texto, boton }) {
+  return new Promise((resolver) => {
+    el.dialogoTitulo.textContent = titulo;
+    el.dialogoTexto.textContent = texto;
+    el.dialogoConfirmar.textContent = boton;
+    el.dialogo.returnValue = '';
+    el.dialogo.addEventListener('close', () => resolver(el.dialogo.returnValue === 'borrar'), { once: true });
+    el.dialogo.showModal();
+  });
+}
+
+async function confirmarBorrado(id) {
   const texto = estado.textos.find((t) => t.id === id);
   if (!texto) return;
-  el.dialogoTexto.textContent = `Vas a borrar «${texto.titulo}». Esta acción no se puede deshacer.`;
-  el.dialogo.returnValue = '';
-  el.dialogo.addEventListener('close', async () => {
-    if (el.dialogo.returnValue !== 'borrar') {
-      enfocar(id, '.btn-mas');
-      return;
-    }
-    estado.textos = estado.textos.filter((t) => t.id !== id);
-    renumerar(estado.textos);
-    await guardar();
-    render();
-    el.buscador.focus();
-    mostrarAviso('Texto borrado');
-  }, { once: true });
-  el.dialogo.showModal();
+  const ok = await confirmar({
+    titulo: '¿Borrar este texto?',
+    texto: `Vas a borrar «${texto.titulo}». Esta acción no se puede deshacer.`,
+    boton: 'Sí, borrar'
+  });
+  if (!ok) {
+    enfocar(id, '.btn-mas');
+    return;
+  }
+  estado.textos = estado.textos.filter((t) => t.id !== id);
+  renumerar(estado.textos);
+  await guardar();
+  render();
+  el.buscador.focus();
+  mostrarAviso('Texto borrado');
 }
 
 /* ---------- Formulario ---------- */
 
 function mostrarVista(vista) {
-  const esForm = vista === 'form';
-  el.vistaLista.hidden = esForm;
-  el.vistaForm.hidden = !esForm;
-  el.pie.hidden = esForm;
-  el.btnNuevo.hidden = esForm;
-  el.aviso.classList.remove('visible');
+  el.vistaLista.hidden = vista !== 'lista';
+  el.vistaForm.hidden = vista !== 'form';
+  el.vistaCategorias.hidden = vista !== 'categorias';
+  el.pie.hidden = vista !== 'lista';
+  el.btnNuevo.hidden = vista !== 'lista';
+  if (vista === 'form') el.aviso.classList.remove('visible');
+}
+
+function llenarSelectorCategorias(seleccionada) {
+  const opciones = [['', 'Sin categoría'], ...estado.categorias.map((c) => [c, c]), ['__nueva', '+ Nueva categoría…']];
+  el.campoCategoria.replaceChildren(...opciones.map(([valor, etiqueta]) => {
+    const opcion = document.createElement('option');
+    opcion.value = valor;
+    opcion.textContent = etiqueta;
+    return opcion;
+  }));
+  el.campoCategoria.value = estado.categorias.includes(seleccionada) ? seleccionada : '';
+  el.nuevaCategoriaForm.hidden = true;
+  el.campoCategoriaNueva.value = '';
 }
 
 function abrirFormulario(id = null) {
@@ -425,19 +475,14 @@ function abrirFormulario(id = null) {
   el.formTitulo.textContent = texto ? 'Editar texto' : 'Nuevo texto';
   el.campoTitulo.value = texto ? texto.titulo : '';
   el.campoAtajo.value = texto ? (texto.atajo || '') : '';
-  el.campoCategoria.value = texto ? texto.categoria : (![TODAS, FAVORITOS].includes(estado.categoria) ? estado.categoria : '');
+  llenarSelectorCategorias(texto ? texto.categoria : (![TODAS, FAVORITOS].includes(estado.categoria) ? estado.categoria : ''));
   el.campoContenido.value = texto ? texto.contenido : '';
   el.campoFavorito.checked = texto ? texto.favorito : false;
   el.formError.hidden = true;
   el.campoTitulo.removeAttribute('aria-invalid');
   el.campoContenido.removeAttribute('aria-invalid');
   el.campoAtajo.removeAttribute('aria-invalid');
-
-  el.listaCategorias.replaceChildren(...categoriasExistentes().map((c) => {
-    const opcion = document.createElement('option');
-    opcion.value = c;
-    return opcion;
-  }));
+  el.campoCategoriaNueva.removeAttribute('aria-invalid');
 
   mostrarVista('form');
   el.campoTitulo.focus();
@@ -455,7 +500,9 @@ async function enviarFormulario(evento) {
   evento.preventDefault();
   const titulo = el.campoTitulo.value.trim();
   const contenido = el.campoContenido.value;
-  const categoria = el.campoCategoria.value.trim();
+  const eligioNueva = el.campoCategoria.value === '__nueva';
+  const nombreNuevo = el.campoCategoriaNueva.value.trim();
+  let categoria = eligioNueva ? nombreNuevo : el.campoCategoria.value;
   const favorito = el.campoFavorito.checked;
   const atajoEscrito = el.campoAtajo.value.trim().replace(/^\/+/, '');
   const atajo = normalizarAtajo(atajoEscrito);
@@ -472,17 +519,26 @@ async function enviarFormulario(evento) {
   } else if (atajoRepetido) {
     error = `El atajo /${atajo} ya lo usa «${atajoRepetido.titulo}». Elegí otro.`;
     campoConError = el.campoAtajo;
+  } else if (eligioNueva && !nombreNuevo) {
+    error = 'Escribí el nombre de la nueva categoría o elegí otra.';
+    campoConError = el.campoCategoriaNueva;
   } else if (!contenido.trim()) {
     error = 'Escribí el texto que querés copiar.';
     campoConError = el.campoContenido;
   }
 
-  [el.campoTitulo, el.campoAtajo, el.campoContenido].forEach((c) => c.toggleAttribute('aria-invalid', c === campoConError));
+  [el.campoTitulo, el.campoAtajo, el.campoCategoriaNueva, el.campoContenido].forEach((c) => c.toggleAttribute('aria-invalid', c === campoConError));
   if (error) {
     el.formError.textContent = error;
     el.formError.hidden = false;
     campoConError.focus();
     return;
+  }
+
+  if (eligioNueva) {
+    const existente = estado.categorias.find((c) => mismaCategoria(c, categoria));
+    if (existente) categoria = existente;
+    else estado.categorias.push(categoria);
   }
 
   let id = estado.editandoId;
@@ -509,11 +565,228 @@ async function enviarFormulario(evento) {
   mostrarAviso(eraEdicion ? 'Cambios guardados' : 'Texto guardado');
 }
 
+/* ---------- Administrar categorías ---------- */
+
+function abrirCategorias() {
+  estado.renombrando = null;
+  el.catError.hidden = true;
+  el.campoNuevaCat.value = '';
+  el.campoNuevaCat.removeAttribute('aria-invalid');
+  renderCategorias();
+  mostrarVista('categorias');
+  el.campoNuevaCat.focus();
+}
+
+function cerrarCategorias() {
+  estado.renombrando = null;
+  mostrarVista('lista');
+  render();
+  el.buscador.focus();
+}
+
+function mostrarErrorCategoria(mensaje, campo) {
+  el.catError.textContent = mensaje;
+  el.catError.hidden = !mensaje;
+  if (campo) {
+    campo.toggleAttribute('aria-invalid', Boolean(mensaje));
+    if (mensaje) campo.focus();
+  }
+}
+
+function validarNombre(nombre, actual = null) {
+  if (!nombre) return 'Escribí un nombre para la categoría.';
+  const repetida = estado.categorias.find((c) => mismaCategoria(c, nombre) && c !== actual);
+  if (repetida) return `Ya existe la categoría «${repetida}».`;
+  return '';
+}
+
+function crearBotonIcono(icono, etiqueta, accion, deshabilitado = false, peligro = false) {
+  const boton = document.createElement('button');
+  boton.type = 'button';
+  boton.className = peligro ? 'icono-btn icono-peligro' : 'icono-btn';
+  boton.innerHTML = icono;
+  boton.setAttribute('aria-label', etiqueta);
+  boton.title = etiqueta;
+  boton.disabled = deshabilitado;
+  boton.addEventListener('click', accion);
+  return boton;
+}
+
+function renderCategorias(enfocar = null) {
+  const total = estado.categorias.length;
+  el.catVacio.hidden = total > 0;
+  el.listaCat.replaceChildren(...estado.categorias.map((nombre, i) => {
+    const fila = document.createElement('li');
+    fila.className = 'cat-fila';
+    fila.dataset.nombre = nombre;
+
+    if (estado.renombrando === nombre) {
+      const form = document.createElement('form');
+      form.className = 'cat-renombrar';
+      form.noValidate = true;
+      const campo = document.createElement('input');
+      campo.value = nombre;
+      campo.maxLength = 40;
+      campo.setAttribute('aria-label', `Nuevo nombre para ${nombre}`);
+      const guardarBtn = document.createElement('button');
+      guardarBtn.type = 'submit';
+      guardarBtn.className = 'boton boton-principal boton-chico';
+      guardarBtn.textContent = 'Guardar';
+      const cancelarBtn = document.createElement('button');
+      cancelarBtn.type = 'button';
+      cancelarBtn.className = 'boton boton-secundario boton-chico';
+      cancelarBtn.textContent = 'Cancelar';
+      cancelarBtn.addEventListener('click', () => {
+        estado.renombrando = null;
+        mostrarErrorCategoria('');
+        renderCategorias({ nombre, selector: '.cat-editar' });
+      });
+      form.addEventListener('submit', (evento) => {
+        evento.preventDefault();
+        renombrarCategoria(nombre, campo.value.trim(), campo);
+      });
+      campo.addEventListener('keydown', (evento) => {
+        if (evento.key === 'Escape') {
+          evento.preventDefault();
+          evento.stopPropagation();
+          cancelarBtn.click();
+        }
+      });
+      form.append(campo, guardarBtn, cancelarBtn);
+      fila.append(form);
+      setTimeout(() => { campo.focus(); campo.select(); }, 0);
+      return fila;
+    }
+
+    const info = document.createElement('div');
+    info.className = 'cat-info';
+    const titulo = document.createElement('span');
+    titulo.className = 'cat-nombre';
+    titulo.textContent = nombre;
+    const cuenta = document.createElement('span');
+    cuenta.className = 'cat-cuenta';
+    const n = cantidadEnCategoria(nombre);
+    cuenta.textContent = n === 0 ? 'Sin textos' : n === 1 ? '1 texto' : `${n} textos`;
+    info.append(titulo, cuenta);
+
+    const acciones = document.createElement('div');
+    acciones.className = 'cat-acciones';
+    const subir = crearBotonIcono(ICONOS.arriba, `Subir ${nombre}`, () => moverCategoria(i, -1), i === 0);
+    subir.classList.add('cat-subir');
+    const bajar = crearBotonIcono(ICONOS.abajo, `Bajar ${nombre}`, () => moverCategoria(i, 1), i === total - 1);
+    bajar.classList.add('cat-bajar');
+    const editar = crearBotonIcono(ICONOS.editar, `Renombrar ${nombre}`, () => {
+      estado.renombrando = nombre;
+      mostrarErrorCategoria('');
+      renderCategorias();
+    });
+    editar.classList.add('cat-editar');
+    const borrar = crearBotonIcono(ICONOS.borrar, `Borrar ${nombre}`, () => borrarCategoria(nombre), false, true);
+    borrar.classList.add('cat-borrar');
+    acciones.append(subir, bajar, editar, borrar);
+
+    fila.append(info, acciones);
+    return fila;
+  }));
+
+  if (enfocar) {
+    const fila = [...el.listaCat.children].find((f) => f.dataset.nombre === enfocar.nombre);
+    const boton = fila && fila.querySelector(enfocar.selector);
+    if (boton && !boton.disabled) boton.focus();
+    else if (fila) (fila.querySelector('.cat-editar') || el.campoNuevaCat).focus();
+  }
+}
+
+async function agregarCategoria(evento) {
+  evento.preventDefault();
+  const nombre = el.campoNuevaCat.value.trim();
+  const error = validarNombre(nombre);
+  if (error) {
+    mostrarErrorCategoria(error, el.campoNuevaCat);
+    return;
+  }
+  mostrarErrorCategoria('', el.campoNuevaCat);
+  estado.categorias.push(nombre);
+  await guardar();
+  el.campoNuevaCat.value = '';
+  renderCategorias();
+  el.campoNuevaCat.focus();
+  mostrarAviso(`Categoría «${nombre}» creada`);
+}
+
+async function renombrarCategoria(viejo, nuevo, campo) {
+  if (nuevo === viejo) {
+    estado.renombrando = null;
+    renderCategorias({ nombre: viejo, selector: '.cat-editar' });
+    return;
+  }
+  const error = validarNombre(nuevo, viejo);
+  if (error) {
+    mostrarErrorCategoria(error, campo);
+    return;
+  }
+  mostrarErrorCategoria('');
+  estado.categorias = estado.categorias.map((c) => (c === viejo ? nuevo : c));
+  estado.textos.forEach((t) => { if (t.categoria === viejo) t.categoria = nuevo; });
+  if (estado.categoria === viejo) estado.categoria = nuevo;
+  estado.renombrando = null;
+  await guardar();
+  renderCategorias({ nombre: nuevo, selector: '.cat-editar' });
+  mostrarAviso('Categoría renombrada');
+}
+
+async function moverCategoria(indice, direccion) {
+  const destino = indice + direccion;
+  if (destino < 0 || destino >= estado.categorias.length) return;
+  const nombre = estado.categorias[indice];
+  [estado.categorias[indice], estado.categorias[destino]] = [estado.categorias[destino], estado.categorias[indice]];
+  await guardar();
+  renderCategorias({ nombre, selector: direccion < 0 ? '.cat-subir' : '.cat-bajar' });
+}
+
+async function borrarCategoria(nombre) {
+  const n = cantidadEnCategoria(nombre);
+  const ok = await confirmar({
+    titulo: '¿Borrar esta categoría?',
+    texto: n === 0
+      ? `Vas a borrar la categoría «${nombre}».`
+      : `Vas a borrar la categoría «${nombre}». ${n === 1 ? 'El texto que tiene va a quedar' : `Los ${n} textos que tiene van a quedar`} sin categoría; no se borra ningún texto.`,
+    boton: 'Sí, borrar'
+  });
+  if (!ok) {
+    renderCategorias({ nombre, selector: '.cat-borrar' });
+    return;
+  }
+  const indice = estado.categorias.indexOf(nombre);
+  estado.categorias = estado.categorias.filter((c) => c !== nombre);
+  estado.textos.forEach((t) => { if (t.categoria === nombre) t.categoria = ''; });
+  if (estado.categoria === nombre) estado.categoria = TODAS;
+  await guardar();
+  const siguiente = estado.categorias[Math.min(indice, estado.categorias.length - 1)];
+  renderCategorias(siguiente ? { nombre: siguiente, selector: '.cat-borrar' } : null);
+  if (!siguiente) el.campoNuevaCat.focus();
+  mostrarAviso('Categoría borrada');
+}
+
 /* ---------- Eventos generales ---------- */
 
 el.btnNuevo.addEventListener('click', () => abrirFormulario());
 $('#btn-cancelar').addEventListener('click', cerrarFormulario);
 el.form.addEventListener('submit', enviarFormulario);
+el.campoCategoria.addEventListener('change', () => {
+  const nueva = el.campoCategoria.value === '__nueva';
+  el.nuevaCategoriaForm.hidden = !nueva;
+  if (nueva) el.campoCategoriaNueva.focus();
+});
+el.formCategoria.addEventListener('submit', agregarCategoria);
+$('#btn-categorias').addEventListener('click', () => abrirCategorias());
+$('#btn-cat-listo').addEventListener('click', cerrarCategorias);
+el.vistaCategorias.addEventListener('keydown', (evento) => {
+  if (evento.key === 'Escape' && !estado.renombrando) {
+    evento.preventDefault();
+    cerrarCategorias();
+  }
+});
 el.campoAtajo.addEventListener('blur', () => {
   const limpio = normalizarAtajo(el.campoAtajo.value);
   if (limpio) el.campoAtajo.value = limpio;
@@ -551,7 +824,7 @@ $('#btn-exportar').addEventListener('click', () => {
     mostrarAviso('No hay textos para exportar', true);
     return;
   }
-  descargarCopia(estado.textos);
+  descargarCopia(estado.textos, estado.categorias);
   mostrarAviso('Copia descargada');
 });
 
@@ -567,6 +840,7 @@ $('#btn-importar').addEventListener('click', async () => {
 (async () => {
   try {
     estado.textos = await leerTextos();
+    estado.categorias = await leerCategorias(estado.textos);
   } catch (error) {
     console.error(error);
     mostrarAviso('No se pudieron cargar los textos', true);
