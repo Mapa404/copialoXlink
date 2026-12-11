@@ -1,6 +1,6 @@
 # Copialo X Link
 
-**by Pedilo X Link**
+**by Pedido x link**
 
 Extensión para Chrome (y Edge, Brave, Dia y otros navegadores basados en Chromium) que guarda los textos que usás seguido. Se usan de dos formas:
 
@@ -111,7 +111,7 @@ Abrí `estilos.css`. Al principio están los colores de marca:
 
 ### Cambiar el nombre y los íconos
 
-- **Nombre y descripción:** en `manifest.json` (`name`, `short_name`, `description`) y en `popup.html` / `respaldo.html` (el título y el subtítulo “by Pedilo X Link”).
+- **Nombre y descripción:** en `manifest.json` (`name`, `short_name`, `description`) y en `popup.html` / `respaldo.html` (el título y el subtítulo “by Pedido x link”).
 - **Íconos:** reemplazá los tres PNG de la carpeta `icons/` manteniendo los mismos nombres y tamaños exactos: 16×16, 48×48 y 128×128 píxeles. Si el cliente tiene logo, usá una versión cuadrada y simple; a 16 px se ve muy chico.
 - Las iniciales “CX” del encabezado están en `popup.html` y `respaldo.html` (`<span class="marca-logo">CX</span>`).
 
@@ -123,7 +123,7 @@ Después de cualquier cambio: `chrome://extensions` → flechita ↻ en la tarje
 
 Para que tus clientes la instalen con un clic, sin modo desarrollador:
 
-1. **Cuenta de desarrollador:** se crea en https://chrome.google.com/webstore/devconsole con una cuenta de Google. Tiene un **pago único de USD 5**. Conviene usar un mail del negocio (por ejemplo, de Pedilo X Link) y verificarlo.
+1. **Cuenta de desarrollador:** se crea en https://chrome.google.com/webstore/devconsole con una cuenta de Google. Tiene un **pago único de USD 5**. Conviene usar un mail del negocio (por ejemplo, de Pedido x link) y verificarlo.
 2. **Archivo ZIP:** comprimí el **contenido** de la carpeta (que `manifest.json` quede en la raíz del zip, no dentro de una subcarpeta). Podés dejar afuera `LEEME.md` y `POLITICA-DE-PRIVACIDAD.md`.
 3. **Ficha de la tienda:**
    - Nombre y descripción corta (hasta 132 caracteres) + descripción larga. Contá qué hace en concreto: “Guarda textos frecuentes y los copia con un clic para pegarlos en WhatsApp Web, Instagram o Gmail”.
@@ -138,7 +138,7 @@ Para que tus clientes la instalen con un clic, sin modo desarrollador:
      - `clipboardWrite`: “Copia al portapapeles el texto que el usuario elige con un clic, para que lo pegue donde quiera”.
      - Acceso a todos los sitios (script de contenido `atajos.js`): “Cuando el usuario escribe /atajo en un campo de texto de cualquier sitio y aprieta Espacio, Tab o Enter, reemplaza el atajo por el texto que guardó. Solo lee las letras inmediatamente anteriores al cursor en ese momento; no guarda ni envía nada de lo que se escribe”. Al instalarla, Chrome avisa que puede “leer y cambiar los datos de los sitios web”: es por esta función. Esta justificación tiene que ser clara porque es lo que más revisa Google, y la revisión puede tardar más.
    - Uso de datos: marcar que **no recopila** datos del usuario.
-   - **URL de política de privacidad:** es obligatoria. Ya está publicada en https://pediporlink.vercel.app/copialo-x-link/privacidad/
+   - **URL de política de privacidad:** es obligatoria. Ya está publicada en https://www.pedidoxlink.com/copialo-x-link/privacidad/
 5. **Enviar a revisión.** Suele tardar entre unos días y un par de semanas. Una vez aprobada, te dan un link para compartir con los clientes.
 6. **Actualizaciones:** subí un número de `version` en `manifest.json` (por ejemplo, 1.0.1) y subí el nuevo ZIP. Los usuarios la reciben solos.
 

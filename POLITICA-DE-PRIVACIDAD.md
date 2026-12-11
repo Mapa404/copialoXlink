@@ -2,7 +2,7 @@
 
 Última actualización: 4 de diciembre de 2026
 
-Copialo X Link es una extensión de navegador de Pedilo X Link que permite guardar textos y copiarlos al portapapeles con un clic.
+Copialo X Link es una extensión de navegador de Pedido x link que permite guardar textos y copiarlos al portapapeles con un clic.
 
 ## Qué datos guarda
 

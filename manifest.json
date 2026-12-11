@@ -2,9 +2,9 @@
   "manifest_version": 3,
   "name": "Copialo X Link",
   "short_name": "Copialo X Link",
-  "version": "1.2.0",
-  "description": "Guardá los textos que usás seguido: copialos con un clic o escribí /atajo en cualquier campo para insertarlos. By Pedilo X Link.",
-  "homepage_url": "https://pediporlink.vercel.app/",
+  "version": "1.2.1",
+  "description": "Guardá los textos que usás seguido: copialos con un clic o escribí /atajo en cualquier campo para insertarlos. By Pedido x link.",
+  "homepage_url": "https://www.pedidoxlink.com/",
   "permissions": [
     "storage",
     "clipboardWrite"
