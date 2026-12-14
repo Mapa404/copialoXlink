@@ -1,5 +1,5 @@
 /*
- * Copialo X Link — atajos en cualquier página
+ * Copialo — atajos en cualquier página
  * ------------------------------------------
  * Si en un campo de texto escribís /atajo y apretás Espacio, Tab o Enter,
  * el atajo se reemplaza por el texto guardado.

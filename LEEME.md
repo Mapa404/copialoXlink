@@ -1,4 +1,4 @@
-# Copialo X Link
+# Copialo – Atajos de texto
 
 **by Pedido x link**
 
@@ -14,7 +14,7 @@ Los textos quedan guardados **solo en tu computadora**. No hay cuentas, servidor
 ## Qué hay en la carpeta
 
 ```
-copialo-x-link/
+copialo/
 ├── manifest.json          ← la "ficha técnica" de la extensión
 ├── popup.html             ← la ventanita que se abre al tocar el ícono
 ├── popup.js               ← lo que hace la ventanita (copiar, buscar, editar…)
@@ -36,21 +36,21 @@ copialo-x-link/
 
 ## Cómo instalarla (paso a paso)
 
-1. **Descomprimí el archivo** `copialo-x-link.zip`. Te queda una carpeta llamada `copialo-x-link`. Guardala en un lugar donde no la vayas a borrar (por ejemplo, en Documentos). **Si borrás o movés la carpeta, la extensión deja de funcionar.**
+1. **Descomprimí el archivo** `copialo.zip`. Te queda una carpeta llamada `copialo`. Guardala en un lugar donde no la vayas a borrar (por ejemplo, en Documentos). **Si borrás o movés la carpeta, la extensión deja de funcionar.**
 2. Abrí Chrome y escribí en la barra de direcciones: `chrome://extensions` y apretá Enter.
    - En Edge: `edge://extensions` · En Brave: `brave://extensions` · En Dia: `chrome://extensions`
 3. Arriba a la derecha, activá el interruptor **Modo de desarrollador** (en Edge está abajo a la izquierda).
 4. Aparecen botones nuevos arriba. Hacé clic en **Cargar descomprimida**.
-5. Elegí la carpeta `copialo-x-link` (la carpeta, no un archivo de adentro) y tocá **Seleccionar**.
-6. Listo: aparece la tarjeta de “Copialo X Link”.
+5. Elegí la carpeta `copialo` (la carpeta, no un archivo de adentro) y tocá **Seleccionar**.
+6. Listo: aparece la tarjeta de “Copialo – Atajos de texto”.
 7. **Recargá las pestañas que ya tenías abiertas** (WhatsApp Web, Gmail…) para que los atajos empiecen a funcionar ahí.
-8. Para tenerla siempre a mano: hacé clic en el ícono de pieza de rompecabezas 🧩 (arriba a la derecha de Chrome) y tocá el pin 📌 al lado de “Copialo X Link”. Ahora el ícono naranja “CX” queda fijo en la barra.
+8. Para tenerla siempre a mano: hacé clic en el ícono de pieza de rompecabezas 🧩 (arriba a la derecha de Chrome) y tocá el pin 📌 al lado de “Copialo”. Ahora el ícono naranja (un globo de texto con una “/”) queda fijo en la barra.
 
 **Si Chrome muestra un aviso** sobre extensiones en modo desarrollador al abrirse, es normal: tocá “Mantener” o cerrá el aviso.
 
 ### Cómo se usa
 
-- **Copiar:** tocá el ícono CX y hacé clic en cualquier texto. Aparece “¡Copiado!”. Después pegalo con Cmd+V o Ctrl+V.
+- **Copiar:** tocá el ícono de Copialo y hacé clic en cualquier texto. Aparece “¡Copiado!”. Después pegalo con Cmd+V o Ctrl+V.
 - **Buscar:** escribí en la barra de arriba. Si apretás **Enter**, se copia el primer resultado.
 - **Atajos en cualquier página:** cada texto puede tener un atajo, por ejemplo `/link`. En cualquier campo de texto (un chat de WhatsApp Web, un mail en Gmail, un DM de Instagram) escribí `/link` y apretá **Espacio, Tab o Enter**: el atajo se reemplaza por el texto completo, con sus saltos de línea y emojis. El Enter que activa el atajo no envía el mensaje: lo revisás y lo mandás con otro Enter. También funciona en el buscador del popup (`/link` + Enter lo copia). Se asigna desde **⋯ → Editar** (campo “Atajo”). Los textos de ejemplo vienen con `/hola`, `/alias`, `/horarios`, `/link` y `/listo`.
 - **Abrir con el teclado:** **Cmd+Shift+Y** (Mac) o **Ctrl+Shift+Y** (Windows). Así el flujo completo es: Cmd+Shift+Y → `/link` → Enter → Cmd+V, sin tocar el mouse. Si esa combinación no funciona (otra extensión ya la usa), se cambia en `chrome://extensions/shortcuts`.
@@ -63,7 +63,7 @@ copialo-x-link/
 
 ### Cómo actualizarla si te paso una versión nueva
 
-Reemplazá los archivos dentro de la misma carpeta, entrá a `chrome://extensions` y tocá la flechita circular ↻ de la tarjeta de Copialo X Link. Después recargá las pestañas abiertas donde uses los atajos. **Tus textos no se pierden.**
+Reemplazá los archivos dentro de la misma carpeta, entrá a `chrome://extensions` y tocá la flechita circular ↻ de la tarjeta de Copialo. Después recargá las pestañas abiertas donde uses los atajos. **Tus textos no se pierden.**
 
 > Ojo: si **quitás** la extensión (botón “Quitar”), Chrome borra sus textos. Antes de quitarla, exportá una copia.
 
@@ -113,7 +113,7 @@ Abrí `estilos.css`. Al principio están los colores de marca:
 
 - **Nombre y descripción:** en `manifest.json` (`name`, `short_name`, `description`) y en `popup.html` / `respaldo.html` (el título y el subtítulo “by Pedido x link”).
 - **Íconos:** reemplazá los tres PNG de la carpeta `icons/` manteniendo los mismos nombres y tamaños exactos: 16×16, 48×48 y 128×128 píxeles. Si el cliente tiene logo, usá una versión cuadrada y simple; a 16 px se ve muy chico.
-- Las iniciales “CX” del encabezado están en `popup.html` y `respaldo.html` (`<span class="marca-logo">CX</span>`).
+- El logo del encabezado es `icons/icono.svg`: reemplazalo por el del cliente (cuadrado, en SVG).
 
 Después de cualquier cambio: `chrome://extensions` → flechita ↻ en la tarjeta.
 

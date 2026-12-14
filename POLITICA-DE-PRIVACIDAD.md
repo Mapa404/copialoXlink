@@ -1,8 +1,8 @@
-# Política de privacidad — Copialo X Link
+# Política de privacidad — Copialo (Atajos de texto)
 
 Última actualización: 4 de diciembre de 2026
 
-Copialo X Link es una extensión de navegador de Pedido x link que permite guardar textos y copiarlos al portapapeles con un clic.
+Copialo es una extensión de navegador de Pedido x link que permite guardar textos y copiarlos al portapapeles con un clic.
 
 ## Qué datos guarda
 

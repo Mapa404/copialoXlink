@@ -1,4 +1,4 @@
-/* Copialo X Link — lógica del popup */
+/* Copialo — lógica del popup */
 
 const TODAS = '__todas';
 const FAVORITOS = '__favoritos';

@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
-  "name": "Copialo X Link",
-  "short_name": "Copialo X Link",
-  "version": "1.2.1",
+  "name": "Copialo – Atajos de texto",
+  "short_name": "Copialo",
+  "version": "1.3.0",
   "description": "Guardá los textos que usás seguido: copialos con un clic o escribí /atajo en cualquier campo para insertarlos. By Pedido x link.",
   "homepage_url": "https://www.pedidoxlink.com/",
   "permissions": [
@@ -11,7 +11,7 @@
   ],
   "action": {
     "default_popup": "popup.html",
-    "default_title": "Copialo X Link",
+    "default_title": "Copialo",
     "default_icon": {
       "16": "icons/icon-16.png",
       "48": "icons/icon-48.png",
@@ -37,7 +37,7 @@
         "default": "Ctrl+Shift+Y",
         "mac": "Command+Shift+Y"
       },
-      "description": "Abrir Copialo X Link"
+      "description": "Abrir Copialo"
     }
   },
   "icons": {

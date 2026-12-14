@@ -123,7 +123,7 @@ function descargarCopia(lista, categorias = []) {
   const url = URL.createObjectURL(blob);
   const enlace = document.createElement('a');
   enlace.href = url;
-  enlace.download = `copialo-x-link-${fecha}.json`;
+  enlace.download = `copialo-${fecha}.json`;
   document.body.append(enlace);
   enlace.click();
   enlace.remove();

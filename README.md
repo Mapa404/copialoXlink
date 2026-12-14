@@ -1,4 +1,4 @@
-# Copialo X Link
+# Copialo – Atajos de texto
 
 Extensión de Chrome (Manifest V3) para guardar textos frecuentes y copiarlos con un clic o insertarlos en cualquier campo escribiendo un atajo (`/link` + Espacio, Tab o Enter). By [Pedido x link](https://www.pedidoxlink.com/).
 

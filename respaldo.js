@@ -1,4 +1,4 @@
-/* Copialo X Link — página de copias de seguridad (exportar / importar) */
+/* Copialo — página de copias de seguridad (exportar / importar) */
 
 const TAMANIO_MAXIMO = 5 * 1024 * 1024; // 5 MB
 
@@ -71,7 +71,7 @@ document.getElementById('btn-importar').addEventListener('click', async () => {
     lista = null;
   }
   if (!lista) {
-    mostrarResultado('Ese archivo no es una copia válida de Copialo X Link.', 'error');
+    mostrarResultado('Ese archivo no es una copia válida de Copialo.', 'error');
     return;
   }
 
